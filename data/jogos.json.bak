@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-18T20:40:51.266Z",
+  "games": [
+    {
+      "id": "de898b4b0ec9",
+      "name": "Spider Man - Miles Morales",
+      "rating": 4.5,
+      "year": 2026,
+      "startDate": "2026-12-11",
+      "endDate": "2026-12-16",
+      "platforms": [
+        "PC"
+      ],
+      "comments": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec ornare interdum turpis a auctor. Nulla tempor sit amet ante vel facilisis. Integer posuere pellentesque mauris, eget lacinia urna ullamcorper a. Duis porttitor condimentum nunc, ac venenatis sapien semper sit amet. Integer dictum mauris eu nisi elementum auctor. Nunc eu quam vel lectus maximus interdum. Sed imperdiet neque ac sagittis porttitor. Aenean ultricies mauris congue eros commodo auctor. Pellentesque imperdiet suscipit faucibus. Sed eu turpis vel augue rutrum molestie. Mauris erat purus, feugiat vitae neque sit amet, hendrerit tincidunt urna. Suspendisse enim lacus, ornare eget lobortis ac, fermentum eget magna. Proin sit amet enim vitae ligula cursus vulputate a ut nunc. Vivamus eget felis nec sem vehicula scelerisque. Vestibulum sed velit non eros faucibus commodo nec non lectus. Suspendisse dictum enim id est molestie pulvinar.\n\nProin fermentum est eu interdum finibus. Maecenas ac consequat libero. Pellentesque scelerisque tortor sit amet ultrices pretium. Curabitur hendrerit congue sem auctor egestas. Sed vitae arcu nec tellus blandit vehicula ac in lorem. Fusce accumsan diam quis dignissim commodo. Fusce ac velit vitae libero suscipit lobortis. Nulla massa urna, faucibus sit amet rhoncus in, ornare et purus. Vestibulum sit amet lorem eu lorem luctus vulputate in sed quam. Ut et magna nec elit porttitor aliquam. Nunc venenatis, quam id lacinia fermentum, nulla lorem efficitur nisl, et tempor lacus ligula quis justo.",
+      "cover": "assets/covers/de898b4b0ec9-mxt9xausefa1.png",
+      "createdAt": "2026-12-18T17:40:16.570Z",
+      "updatedAt": "2026-12-18T19:55:31.644Z",
+      "status": "completed",
+      "screenshots": [
+        "assets/screenshots/de898b4b0ec9-mxter8hi15f5.jpg"
+      ],
+      "genres": []
+    },
+    {
+      "id": "82002368f81a",
+      "name": "God of War III",
+      "rating": 5,
+      "status": "completed",
+      "year": 2026,
+      "startDate": null,
+      "endDate": null,
+      "platforms": [
+        "PC"
+      ],
+      "comments": "Muito bom!",
+      "cover": "assets/covers/82002368f81a-mxtbbqssa29a.jpg",
+      "screenshots": [
+        "assets/screenshots/82002368f81a-mxtbca8r0e8c.png"
+      ],
+      "createdAt": "2026-12-18T18:19:30.034Z",
+      "updatedAt": "2026-12-18T18:20:11.451Z",
+      "genres": []
+    },
+    {
+      "id": "77ec894adb26",
+      "name": "The Last of Us - Part II",
+      "rating": 5,
+      "status": "completed",
+      "year": 2025,
+      "startDate": null,
+      "endDate": null,
+      "platforms": [
+        "PC"
+      ],
+      "comments": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec ornare interdum turpis a auctor. Nulla tempor sit amet ante vel facilisis. Integer posuere pellentesque mauris, eget lacinia urna ullamcorper a. Duis porttitor condimentum nunc, ac venenatis sapien semper sit amet. Integer dictum mauris eu nisi elementum auctor. Nunc eu quam vel lectus maximus interdum. Sed imperdiet neque ac sagittis porttitor. Aenean ultricies mauris congue eros commodo auctor. Pellentesque imperdiet suscipit faucibus. Sed eu turpis vel augue rutrum molestie. Mauris erat purus, feugiat vitae neque sit amet, hendrerit tincidunt urna. Suspendisse enim lacus, ornare eget lobortis ac, fermentum eget magna. Proin sit amet enim vitae ligula cursus vulputate a ut nunc. Vivamus eget felis nec sem vehicula scelerisque. Vestibulum sed velit non eros faucibus commodo nec non lectus. Suspendisse dictum enim id est molestie pulvinar.\n\nProin fermentum est eu interdum finibus. Maecenas ac consequat libero. Pellentesque scelerisque tortor sit amet ultrices pretium. Curabitur hendrerit congue sem auctor egestas. Sed vitae arcu nec tellus blandit vehicula ac in lorem. Fusce accumsan diam quis dignissim commodo. Fusce ac velit vitae libero suscipit lobortis. Nulla massa urna, faucibus sit amet rhoncus in, ornare et purus. Vestibulum sit amet lorem eu lorem luctus vulputate in sed quam. Ut et magna nec elit porttitor aliquam. Nunc venenatis, quam id lacinia fermentum, nulla lorem efficitur nisl, et tempor lacus ligula quis justo.",
+      "cover": "assets/covers/77ec894adb26-mxtez5p1da69.png",
+      "screenshots": [],
+      "createdAt": "2026-12-18T20:01:41.272Z",
+      "updatedAt": "2026-12-18T20:01:55.633Z",
+      "genres": []
+    },
+    {
+      "id": "7af736ac46c7",
+      "name": "Atomic Heart",
+      "rating": null,
+      "status": "playing",
+      "year": 2026,
+      "startDate": null,
+      "endDate": null,
+      "platforms": [
+        "PC"
+      ],
+      "comments": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec ornare interdum turpis a auctor. Nulla tempor sit amet ante vel facilisis. Integer posuere pellentesque mauris, eget lacinia urna ullamcorper a. Duis porttitor condimentum nunc, ac venenatis sapien semper sit amet. Integer dictum mauris eu nisi elementum auctor. Nunc eu quam vel lectus maximus interdum. Sed imperdiet neque ac sagittis porttitor. Aenean ultricies mauris congue eros commodo auctor. Pellentesque imperdiet suscipit faucibus. Sed eu turpis vel augue rutrum molestie. Mauris erat purus, feugiat vitae neque sit amet, hendrerit tincidunt urna. Suspendisse enim lacus, ornare eget lobortis ac, fermentum eget magna. Proin sit amet enim vitae ligula cursus vulputate a ut nunc. Vivamus eget felis nec sem vehicula scelerisque. Vestibulum sed velit non eros faucibus commodo nec non lectus. Suspendisse dictum enim id est molestie pulvinar.\n\nProin fermentum est eu interdum finibus. Maecenas ac consequat libero. Pellentesque scelerisque tortor sit amet ultrices pretium. Curabitur hendrerit congue sem auctor egestas. Sed vitae arcu nec tellus blandit vehicula ac in lorem. Fusce accumsan diam quis dignissim commodo. Fusce ac velit vitae libero suscipit lobortis. Nulla massa urna, faucibus sit amet rhoncus in, ornare et purus. Vestibulum sit amet lorem eu lorem luctus vulputate in sed quam. Ut et magna nec elit porttitor aliquam. Nunc venenatis, quam id lacinia fermentum, nulla lorem efficitur nisl, et tempor lacus ligula quis justo.",
+      "cover": "assets/covers/7af736ac46c7-mxtf15r951b6.png",
+      "screenshots": [],
+      "createdAt": "2026-12-18T20:03:14.663Z",
+      "updatedAt": "2026-12-18T20:03:14.663Z",
+      "genres": []
+    },
+    {
+      "id": "27db58db63ae",
+      "name": "teste",
+      "rating": null,
+      "status": "paused",
+      "year": 2026,
+      "startDate": null,
+      "endDate": null,
+      "platforms": [],
+      "genres": [],
+      "comments": "",
+      "cover": "assets/covers/27db58db63ae-mxtgc49j8096.png",
+      "screenshots": [],
+      "createdAt": "2026-12-18T20:39:45.563Z",
+      "updatedAt": "2026-12-18T20:39:45.563Z"
+    },
+    {
+      "id": "510495fc792f",
+      "name": "teste",
+      "rating": null,
+      "status": "playing",
+      "year": 2026,
+      "startDate": null,
+      "endDate": null,
+      "platforms": [],
+      "genres": [],
+      "comments": "",
+      "cover": "assets/covers/510495fc792f-mxtgd3ah9a4b.png",
+      "screenshots": [],
+      "createdAt": "2026-12-18T20:40:30.957Z",
+      "updatedAt": "2026-12-18T20:40:30.957Z"
+    },
+    {
+      "id": "461b0bf410e2",
+      "name": "teste 1",
+      "rating": null,
+      "status": "playing",
+      "year": 2026,
+      "startDate": null,
+      "endDate": null,
+      "platforms": [],
+      "genres": [],
+      "comments": "",
+      "cover": "assets/covers/461b0bf410e2-mxtgdiyk4be0.png",
+      "screenshots": [],
+      "createdAt": "2026-12-18T20:40:51.266Z",
+      "updatedAt": "2026-12-18T20:40:51.266Z"
+    }
+  ],
+  "wishlist": []
+}

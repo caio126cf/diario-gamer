@@ -1,0 +1,380 @@
+/* =========================================================
+   Responsividade
+   Desktop: 3 a 6 cards por linha (auto-fill em components.css)
+   Tablet:  ajustes de formulário e página do jogo
+   Celular (até 639px): exatamente 2 colunas, menu compacto
+   ========================================================= */
+
+@media (max-width: 1023px) {
+  .container {
+    padding-inline: 24px;
+  }
+
+  .brand__subtitle {
+    display: none;
+  }
+
+  .site-nav__link {
+    padding: 8px 12px;
+  }
+
+  .stats__panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .game-view {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .game-view__title {
+    font-size: 2.1rem;
+  }
+
+  .game-form__grid {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .field-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .field-row .field:first-child {
+    grid-column: 1 / -1;
+  }
+
+}
+
+@media (max-width: 760px) {
+  .wish-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .backup-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .palette__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .container {
+    padding-inline: 16px;
+  }
+
+  main.container {
+    padding-top: 24px;
+    padding-bottom: 56px;
+  }
+
+  /* Cabeçalho com menu compacto */
+  .site-header__inner {
+    min-height: 62px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand__mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .brand__mark svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .brand__title {
+    font-size: 1.08rem;
+  }
+
+  .brand__subtitle {
+    font-size: 0.56rem;
+    letter-spacing: 0.16em;
+  }
+
+  /* faíscas menores no celular */
+  .brand__sparks {
+    width: 22px;
+    transform: scale(0.75);
+    transform-origin: left center;
+  }
+
+  .menu-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 2px solid rgb(var(--coral-rgb) / 0.85);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--cream);
+    cursor: pointer;
+    box-shadow: 0 0 5px rgb(var(--coral-rgb) / 0.7), 0 0 12px rgb(var(--coral-rgb) / 0.35);
+  }
+
+  .menu-toggle__bars,
+  .menu-toggle__bars::before,
+  .menu-toggle__bars::after {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition: transform 0.2s var(--ease), opacity 0.2s var(--ease);
+  }
+
+  .menu-toggle__bars {
+    position: relative;
+  }
+
+  .menu-toggle__bars::before,
+  .menu-toggle__bars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .menu-toggle__bars::before {
+    top: -6px;
+  }
+
+  .menu-toggle__bars::after {
+    top: 6px;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle__bars {
+    background: transparent;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle__bars::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle__bars::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .site-nav {
+    display: none;
+    flex-basis: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    margin-bottom: 12px;
+    padding: 6px;
+    border-radius: var(--radius-lg);
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .site-nav__link {
+    padding: 12px 14px;
+    font-size: 1rem;
+    border-radius: var(--radius);
+  }
+
+  .mode-banner {
+    padding: 10px 16px;
+  }
+
+  /* Títulos e ações */
+  .section-title {
+    font-size: 1.7rem;
+  }
+
+  .section-head {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .section-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .input.search__input {
+    width: 100%;
+  }
+
+  .section-actions .btn,
+  .section-head > .btn {
+    width: 100%;
+  }
+
+  /* Exatamente duas colunas de cards */
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+  }
+
+  /* Card "+" sozinho na linha (número par de jogos acima): ocupa a largura
+     toda e fica baixo, como o card "+" da lista Quero jogar. */
+  /* no celular as linhas voltam a ter altura própria: a do card "+" largo é baixa */
+  .card-grid:has(.card--fill) {
+    grid-auto-rows: auto;
+  }
+
+  .card-grid > .card-item:last-child:nth-child(odd):has(> .card--fill) {
+    grid-column: 1 / -1;
+  }
+
+  .card-grid > .card-item:last-child:nth-child(odd) > .card--fill {
+    height: auto;
+    min-height: 154px;
+  }
+
+  .year {
+    margin-bottom: 36px;
+  }
+
+  .year__title {
+    font-size: 1.5rem;
+  }
+
+  .card__body {
+    padding: 10px 10px 12px;
+    gap: 6px;
+  }
+
+  .card__title {
+    font-size: 0.95rem;
+  }
+
+  .stars {
+    --star: 14px;
+  }
+
+  .stars--large {
+    --star: 30px;
+  }
+
+  .card--empty__plus {
+    width: 46px;
+    height: 46px;
+  }
+
+  /* Lista de desejos */
+  .wish {
+    padding: 12px;
+    gap: 12px;
+  }
+
+  .wish__media {
+    width: 72px;
+  }
+
+  .wish__actions .btn {
+    flex: 1 1 auto;
+    min-height: 40px;
+  }
+
+  /* Formulários em uma coluna */
+  .game-form__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .game-form__cover {
+    max-width: 220px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .field-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .game-form__actions,
+  .dialog__actions {
+    flex-direction: column-reverse;
+  }
+
+  .game-form__actions .btn,
+  .dialog__actions .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .dialog__form {
+    padding: 20px 16px;
+  }
+
+  .wish-cover {
+    align-items: flex-start;
+  }
+
+  /* Página do jogo */
+  .game-view {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .game-view__cover-wrap {
+    width: min(240px, 70%);
+    margin-inline: auto;
+  }
+
+  .game-view__title {
+    font-size: 1.8rem;
+  }
+
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .game-view__actions {
+    width: 100%;
+  }
+
+  .game-view__actions .btn {
+    flex: 1 1 auto;
+    min-height: 46px;
+  }
+
+  .comments {
+    font-size: 1rem;
+  }
+
+  .gallery__grid,
+  .shots-edit {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .lightbox__nav {
+    top: auto;
+    bottom: 12px;
+    transform: none;
+  }
+
+  .lightbox__counter {
+    bottom: 26px;
+  }
+
+  /* Configurações */
+  .panel {
+    padding: 18px 14px;
+  }
+
+  .stat__value {
+    font-size: 1.5rem;
+  }
+
+  .toast-region {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    max-width: none;
+  }
+}

@@ -1,0 +1,586 @@
+/* =========================================================
+   Diário Gamer — base, tokens e layout
+   Paleta Arcade Retrô (contrastes de texto ≥ 4,5:1, WCAG AA)
+   ========================================================= */
+
+:root {
+  /*
+   * Paleta do site: 6 cores-base em canais RGB ("r g b"), para permitir
+   * transparência com rgb(var(--x-rgb) / alfa). Podem ser trocadas em
+   * Configurações → Paleta de cores (js/tema.js aplica a escolha salva).
+   * Todos os outros tons derivam destas 6 cores.
+   */
+  --graphite-rgb: 32 37 43;     /* fundo principal */
+  --slate-rgb: 57 67 74;        /* cards e superfícies */
+  --yellow-rgb: 226 182 91;     /* estrelas e destaques */
+  --coral-rgb: 217 120 86;      /* botões e ações */
+  --cream-rgb: 233 227 214;     /* textos */
+  --neon-white: 240 236 226;    /* neon dos cards que não dependem de capa */
+
+  --graphite: rgb(var(--graphite-rgb));
+  --slate: rgb(var(--slate-rgb));
+  --yellow: rgb(var(--yellow-rgb));
+  --coral: rgb(var(--coral-rgb));
+  --cream: rgb(var(--cream-rgb));
+
+  /* tons derivados */
+  --graphite-2: color-mix(in srgb, var(--graphite), var(--cream) 3%);
+  --slate-2: color-mix(in srgb, var(--slate), var(--cream) 6%);
+  --line: rgb(var(--cream-rgb) / 0.12);
+  --line-strong: rgb(var(--cream-rgb) / 0.22);
+  --text: var(--cream);
+  --text-muted: rgb(var(--cream-rgb) / 0.76);
+  --text-faint: rgb(var(--cream-rgb) / 0.62);
+  --coral-hover: color-mix(in srgb, var(--coral), white 15%);
+  --danger: color-mix(in srgb, var(--coral), white 35%);
+  --coral-text: color-mix(in srgb, var(--coral), white 35%); /* coral para textos pequenos */
+  --yellow-glow-text: color-mix(in srgb, var(--yellow), white 75%);
+  --coral-glow-text: color-mix(in srgb, var(--coral), white 72%);
+  --cream-glow-text: color-mix(in srgb, var(--cream), white 60%);
+  --backdrop: color-mix(in srgb, var(--graphite), black 55%); /* fundo atrás de janelas e galeria */
+
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 12px;
+  --shadow: 0 10px 24px rgb(0 0 0 / 0.28);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --container: 1200px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 96px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--graphite);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--cream);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.15;
+}
+
+p {
+  margin: 0 0 0.75em;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: rgb(0 0 0 / 0.25);
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-sm);
+}
+
+:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--coral);
+  color: var(--graphite);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -48px;
+  z-index: 100;
+  padding: 8px 14px;
+  background: var(--coral);
+  color: var(--graphite);
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Em modo leitura (site publicado) as ações de edição somem. */
+body[data-mode="readonly"] [data-edit-only],
+body[data-mode="loading"] [data-edit-only] {
+  display: none !important;
+}
+
+/* ---------- Layout ---------- */
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 32px;
+}
+
+.container--narrow {
+  max-width: 980px;
+}
+
+main.container {
+  padding-top: 40px;
+  padding-bottom: 72px;
+}
+
+/* ---------- Cabeçalho (o mesmo em todas as páginas; js/utilitarios.js) ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  min-height: 80px;
+  background: rgb(var(--graphite-rgb) / 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 8px 24px -16px rgb(0 0 0 / 0.8);
+}
+
+/* faixa de fliperama com as cores da paleta */
+.site-header__stripe {
+  display: flex;
+  height: 3px;
+}
+
+.site-header__stripe span {
+  flex: 1;
+}
+
+.site-header__stripe span:nth-child(1) { background: var(--yellow); }
+.site-header__stripe span:nth-child(2) { background: var(--coral); }
+.site-header__stripe span:nth-child(3) { background: var(--cream); }
+.site-header__stripe span:nth-child(4) { background: var(--slate-2); }
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 76px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--cream);
+  min-width: 0;
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--slate);
+  border: 1px solid var(--line-strong);
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.brand__mark svg {
+  width: 34px;
+  height: 34px;
+}
+
+.brand:hover .brand__mark {
+  transform: rotate(-6deg);
+  border-color: var(--coral);
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand__title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.55rem;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  text-shadow: 0 0 6px rgb(var(--coral-rgb) / 0.55), 0 0 16px rgb(var(--coral-rgb) / 0.3);
+}
+
+.brand__subtitle {
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--coral);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgb(var(--slate-rgb) / 0.35);
+}
+
+.site-nav__link {
+  position: relative;
+  padding: 8px 16px;
+  border-radius: 999px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color 0.15s var(--ease), background-color 0.15s var(--ease);
+}
+
+.site-nav__link:hover {
+  color: var(--cream);
+  background: rgb(var(--cream-rgb) / 0.06);
+}
+
+.site-nav__link[aria-current="page"] {
+  color: var(--graphite);
+  background: var(--cream);
+  font-weight: 600;
+}
+
+.menu-toggle {
+  display: none;
+}
+
+.mode-banner--warn {
+  background: var(--coral);
+  color: var(--graphite);
+  font-weight: 600;
+}
+
+.mode-banner {
+  margin: 0;
+  padding: 10px 32px;
+  text-align: center;
+  font-size: 0.9rem;
+  background: var(--slate);
+  color: var(--cream);
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- Títulos de seção ---------- */
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.section-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.section-subtitle {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin-bottom: 16px;
+}
+
+.section-lead {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--coral);
+}
+
+/* ---------- Rodapé ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Neon no menu do cabeçalho ---------- */
+
+.site-nav {
+  border: 2px solid rgb(var(--coral-rgb) / 0.85);
+  box-shadow:
+    0 0 5px rgb(var(--coral-rgb) / 0.7),
+    0 0 14px rgb(var(--coral-rgb) / 0.35),
+    inset 0 0 8px rgb(var(--coral-rgb) / 0.25);
+}
+
+.site-nav__link:hover {
+  color: #fff;
+  text-shadow: 0 0 6px rgb(var(--neon-white) / 0.8);
+}
+
+.site-nav__link[aria-current="page"] {
+  box-shadow: 0 0 6px rgb(var(--neon-white) / 0.9), 0 0 16px rgb(var(--neon-white) / 0.45);
+}
+
+/* Rolagem suave só com animações ligadas (respeita prefers-reduced-motion e a opção nas Configurações). */
+html[data-motion="on"] {
+  scroll-behavior: smooth;
+}
+
+/* =========================================================
+   Cabeçalho: neon e decoração de fliperama
+   ========================================================= */
+
+/* linhas de TV antiga (scanlines), bem discretas */
+.site-header {
+  border-bottom: 0;
+}
+
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(var(--cream-rgb) / 0.035) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+/* linha neon na borda de baixo */
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgb(var(--coral-rgb) / 0.9);
+  box-shadow:
+    0 0 6px rgb(var(--coral-rgb) / 0.9),
+    0 0 16px rgb(var(--coral-rgb) / 0.45);
+}
+
+.site-header__stripe span {
+  box-shadow: 0 0 8px currentColor;
+}
+
+.site-header__stripe span:nth-child(1) { color: var(--yellow); }
+.site-header__stripe span:nth-child(2) { color: var(--coral); }
+.site-header__stripe span:nth-child(3) { color: var(--cream); }
+.site-header__stripe span:nth-child(4) { color: var(--slate-2); }
+
+.site-header__inner {
+  position: relative;
+}
+
+.brand {
+  position: relative;
+}
+
+/* ícone do controle com neon */
+.brand__mark {
+  border: 2px solid rgb(var(--coral-rgb) / 0.9);
+  box-shadow:
+    0 0 5px rgb(var(--coral-rgb) / 0.8),
+    0 0 14px rgb(var(--coral-rgb) / 0.4),
+    inset 0 0 8px rgb(var(--coral-rgb) / 0.35);
+}
+
+.brand:hover .brand__mark {
+  box-shadow:
+    0 0 8px rgb(var(--coral-rgb)),
+    0 0 20px rgb(var(--coral-rgb) / 0.6),
+    inset 0 0 10px rgb(var(--coral-rgb) / 0.45);
+}
+
+/* título com neon: núcleo claro e brilho na cor de ação */
+.brand__title {
+  color: var(--cream-glow-text);
+  text-shadow:
+    0 0 1px rgb(var(--neon-white)),
+    0 0 4px rgb(var(--coral-rgb)),
+    0 0 9px rgb(var(--coral-rgb)),
+    0 0 18px rgb(var(--coral-rgb) / 0.85),
+    0 0 34px rgb(var(--coral-rgb) / 0.55);
+}
+
+.brand__subtitle {
+  text-shadow: 0 0 6px rgb(var(--coral-rgb) / 0.6);
+}
+
+/* cursor de terminal piscando depois do subtítulo */
+.brand__cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 0.95em;
+  margin-left: 4px;
+  vertical-align: -0.12em;
+  background: var(--yellow);
+  box-shadow: 0 0 6px rgb(var(--yellow-rgb) / 0.9);
+}
+
+/* faíscas ao lado do nome */
+.brand__sparks {
+  position: relative;
+  align-self: stretch;
+  width: 34px;
+  flex: none;
+}
+
+.brand__sparks svg {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+}
+
+.brand__sparks svg:nth-child(1) {
+  top: 12px;
+  left: 2px;
+  fill: var(--yellow);
+  filter: drop-shadow(0 0 4px rgb(var(--yellow-rgb)));
+}
+
+.brand__sparks svg:nth-child(2) {
+  top: 30px;
+  left: 18px;
+  width: 8px;
+  height: 8px;
+  fill: var(--cream);
+  filter: drop-shadow(0 0 3px rgb(var(--cream-rgb)));
+}
+
+.brand__sparks svg:nth-child(3) {
+  top: 4px;
+  left: 22px;
+  width: 9px;
+  height: 9px;
+  fill: var(--coral);
+  filter: drop-shadow(0 0 3px rgb(var(--coral-rgb)));
+}
+
+/* Animações só com movimento ligado (prefers-reduced-motion e Configurações) */
+html[data-motion="on"] .brand__title {
+  animation: neon-power-on 1.4s steps(1, end) 1 both;
+}
+
+html[data-motion="on"] .brand__cursor {
+  animation: cursor-blink 1.1s steps(1, end) infinite;
+}
+
+html[data-motion="on"] .brand__sparks svg {
+  animation: spark-twinkle 2.4s ease-in-out infinite;
+}
+
+html[data-motion="on"] .brand__sparks svg:nth-child(2) {
+  animation-delay: 0.8s;
+}
+
+html[data-motion="on"] .brand__sparks svg:nth-child(3) {
+  animation-delay: 1.6s;
+}
+
+/* acende como letreiro: duas piscadas e fica firme */
+@keyframes neon-power-on {
+  0%, 12%, 24% { opacity: 1; }
+  6%, 18% { opacity: 0.35; }
+}
+
+@keyframes cursor-blink {
+  50% { opacity: 0; }
+}
+
+@keyframes spark-twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.7) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(45deg); }
+}
