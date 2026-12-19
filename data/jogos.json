@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T01:03:40.209Z",
+  "updatedAt": "2026-12-19T01:05:14.309Z",
   "games": [
     {
       "id": "de898b4b0ec9",
@@ -53,5 +53,18 @@
       "updatedAt": "2026-12-19T01:03:40.209Z"
     }
   ],
-  "wishlist": []
+  "wishlist": [
+    {
+      "id": "023b892be569",
+      "name": "Atomic Heart",
+      "platforms": [
+        "PC"
+      ],
+      "priority": "low",
+      "started": false,
+      "cover": "assets/covers/023b892be569-mxtptiyt1bde.jpg",
+      "createdAt": "2026-12-19T01:05:14.309Z",
+      "updatedAt": "2026-12-19T01:05:14.309Z"
+    }
+  ]
 }
