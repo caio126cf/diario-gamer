@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T01:03:33.140Z",
+  "updatedAt": "2026-12-19T01:03:40.209Z",
   "games": [
     {
       "id": "de898b4b0ec9",
@@ -45,9 +45,12 @@
       ],
       "comments": "Simplesmente o fantasma de Esparta matando tudo que aparece em sua frente. O jogo já começa com você lutando contra o Poseidon. Eu sempre quis jogar esse jogo, mas por não ter acesso a nenhum console da playstation depois do PS2, isso era só sonho. Mas com o advento da IA, fizeram um port para o PC e foi essa a versão que joguei, sem emulador! Ele tinha alguns bugs de textura mas nada que comprometesse muito a experiência. \n\nDiferente de quando eu era criança, agora entendo a motivação do Kratos, as relacões dos outros deuses e titãs, a ambição de personagens como o Hércules, entre outros detalhes que não reparava com olhos de adolescente. GOW 3 se concretizou como um dos melhores jogos do PS3 e não foi atoa. A trilha sonora desse jogo é espetacular, creio que eles pegaram o que tinha de melhor nas primeiras versões reproduziram ainda mais nessa versão.\n\nComo eu joguei o GOW da nova geração e depois o GOW Ragnarok, antes mesmo de zerar o GOW 3, pude perceber o quão diferente é as novas versões do jogo das antigas, e até entender um pouco do choro dos fãs babacas que dizem que o Kratos ficou fraco ou algo do tipo. No GOW 3 o Kratos é simplesmente um psicopata a ponto de largar todas as armas só para terminar de matar Zeus com os próprios punhos.\n\nEnfim, esse jogo equilibra muito bem a violência, com puzzles, visuais e trilhas sonoras incríveis com uma historia que te prende até alcançar o monte olimpo e acabar com o reinado dos olimpianos.",
       "cover": "assets/covers/1698ad6af1df-mxtprcwj3c40.jpg",
-      "screenshots": [],
+      "screenshots": [
+        "assets/screenshots/1698ad6af1df-mxtprictfb02.jpg",
+        "assets/screenshots/1698ad6af1df-mxtpricxd8a8.jpg"
+      ],
       "createdAt": "2026-12-19T01:03:33.139Z",
-      "updatedAt": "2026-12-19T01:03:33.139Z"
+      "updatedAt": "2026-12-19T01:03:40.209Z"
     }
   ],
   "wishlist": []
