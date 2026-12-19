@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T00:36:14.326Z",
+  "updatedAt": "2026-12-19T00:36:26.205Z",
   "games": [
     {
       "id": "de898b4b0ec9",
@@ -39,22 +39,6 @@
       "createdAt": "2026-12-18T20:01:41.272Z",
       "updatedAt": "2026-12-18T20:01:55.633Z",
       "genres": []
-    },
-    {
-      "id": "510495fc792f",
-      "name": "teste",
-      "rating": null,
-      "status": "playing",
-      "year": 2026,
-      "startDate": null,
-      "endDate": null,
-      "platforms": [],
-      "genres": [],
-      "comments": "",
-      "cover": "assets/covers/510495fc792f-mxtgd3ah9a4b.png",
-      "screenshots": [],
-      "createdAt": "2026-12-18T20:40:30.957Z",
-      "updatedAt": "2026-12-18T20:40:30.957Z"
     },
     {
       "id": "461b0bf410e2",
