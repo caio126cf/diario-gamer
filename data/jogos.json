@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T01:07:33.571Z",
+  "updatedAt": "2026-12-19T01:08:50.573Z",
   "games": [
     {
       "id": "de898b4b0ec9",
@@ -89,6 +89,18 @@
       "cover": "assets/covers/023b892be569-mxtptiyt1bde.jpg",
       "createdAt": "2026-12-19T01:05:14.309Z",
       "updatedAt": "2026-12-19T01:05:14.309Z"
+    },
+    {
+      "id": "5aab834db6b8",
+      "name": "Resident Evil 4 Remake",
+      "platforms": [
+        "PC"
+      ],
+      "priority": "low",
+      "started": false,
+      "cover": "assets/covers/5aab834db6b8-mxtpy5u5f994.jpg",
+      "createdAt": "2026-12-19T01:08:50.573Z",
+      "updatedAt": "2026-12-19T01:08:50.573Z"
     }
   ]
 }
