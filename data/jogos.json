@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-18T21:11:34.058Z",
+  "updatedAt": "2026-12-19T00:35:51.901Z",
   "games": [
     {
       "id": "de898b4b0ec9",
@@ -58,24 +58,6 @@
       "screenshots": [],
       "createdAt": "2026-12-18T20:01:41.272Z",
       "updatedAt": "2026-12-18T20:01:55.633Z",
-      "genres": []
-    },
-    {
-      "id": "7af736ac46c7",
-      "name": "Atomic Heart",
-      "rating": null,
-      "status": "playing",
-      "year": 2026,
-      "startDate": null,
-      "endDate": null,
-      "platforms": [
-        "PC"
-      ],
-      "comments": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec ornare interdum turpis a auctor. Nulla tempor sit amet ante vel facilisis. Integer posuere pellentesque mauris, eget lacinia urna ullamcorper a. Duis porttitor condimentum nunc, ac venenatis sapien semper sit amet. Integer dictum mauris eu nisi elementum auctor. Nunc eu quam vel lectus maximus interdum. Sed imperdiet neque ac sagittis porttitor. Aenean ultricies mauris congue eros commodo auctor. Pellentesque imperdiet suscipit faucibus. Sed eu turpis vel augue rutrum molestie. Mauris erat purus, feugiat vitae neque sit amet, hendrerit tincidunt urna. Suspendisse enim lacus, ornare eget lobortis ac, fermentum eget magna. Proin sit amet enim vitae ligula cursus vulputate a ut nunc. Vivamus eget felis nec sem vehicula scelerisque. Vestibulum sed velit non eros faucibus commodo nec non lectus. Suspendisse dictum enim id est molestie pulvinar.\n\nProin fermentum est eu interdum finibus. Maecenas ac consequat libero. Pellentesque scelerisque tortor sit amet ultrices pretium. Curabitur hendrerit congue sem auctor egestas. Sed vitae arcu nec tellus blandit vehicula ac in lorem. Fusce accumsan diam quis dignissim commodo. Fusce ac velit vitae libero suscipit lobortis. Nulla massa urna, faucibus sit amet rhoncus in, ornare et purus. Vestibulum sit amet lorem eu lorem luctus vulputate in sed quam. Ut et magna nec elit porttitor aliquam. Nunc venenatis, quam id lacinia fermentum, nulla lorem efficitur nisl, et tempor lacus ligula quis justo.",
-      "cover": "assets/covers/7af736ac46c7-mxtf15r951b6.png",
-      "screenshots": [],
-      "createdAt": "2026-12-18T20:03:14.663Z",
-      "updatedAt": "2026-12-18T20:03:14.663Z",
       "genres": []
     },
     {
