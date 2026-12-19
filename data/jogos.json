@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T01:08:50.573Z",
+  "updatedAt": "2026-12-19T01:10:28.714Z",
   "games": [
     {
       "id": "de898b4b0ec9",
@@ -75,6 +75,27 @@
       "screenshots": [],
       "createdAt": "2026-12-19T01:07:33.571Z",
       "updatedAt": "2026-12-19T01:07:33.571Z"
+    },
+    {
+      "id": "3b39ff8b2ad1",
+      "name": "Call of Duty - Modern Warfare II",
+      "rating": null,
+      "status": "playing",
+      "year": 2026,
+      "startDate": "2026-12-17",
+      "endDate": null,
+      "platforms": [
+        "PC"
+      ],
+      "genres": [
+        "Ação",
+        "Tiro"
+      ],
+      "comments": "",
+      "cover": "assets/covers/3b39ff8b2ad1-mxtq09kadb2d.jpg",
+      "screenshots": [],
+      "createdAt": "2026-12-19T01:10:28.714Z",
+      "updatedAt": "2026-12-19T01:10:28.714Z"
     }
   ],
   "wishlist": [
