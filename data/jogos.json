@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T01:05:14.309Z",
+  "updatedAt": "2026-12-19T01:07:33.571Z",
   "games": [
     {
       "id": "de898b4b0ec9",
@@ -51,6 +51,30 @@
       ],
       "createdAt": "2026-12-19T01:03:33.139Z",
       "updatedAt": "2026-12-19T01:03:40.209Z"
+    },
+    {
+      "id": "1697bbb1533f",
+      "name": "Grand Theft Auto VI",
+      "rating": null,
+      "status": "paused",
+      "year": 2026,
+      "startDate": null,
+      "endDate": null,
+      "platforms": [
+        "Xbox Series X/S"
+      ],
+      "genres": [
+        "Ação",
+        "Aventura",
+        "Mundo aberto",
+        "Tiro",
+        "Corrida"
+      ],
+      "comments": "",
+      "cover": "assets/covers/1697bbb1533f-mxtpwif705f7.jpg",
+      "screenshots": [],
+      "createdAt": "2026-12-19T01:07:33.571Z",
+      "updatedAt": "2026-12-19T01:07:33.571Z"
     }
   ],
   "wishlist": [
