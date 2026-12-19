@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T00:36:35.732Z",
+  "updatedAt": "2026-12-19T00:48:56.492Z",
   "games": [
     {
       "id": "de898b4b0ec9",
@@ -12,15 +12,19 @@
       "platforms": [
         "PC"
       ],
-      "comments": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec ornare interdum turpis a auctor. Nulla tempor sit amet ante vel facilisis. Integer posuere pellentesque mauris, eget lacinia urna ullamcorper a. Duis porttitor condimentum nunc, ac venenatis sapien semper sit amet. Integer dictum mauris eu nisi elementum auctor. Nunc eu quam vel lectus maximus interdum. Sed imperdiet neque ac sagittis porttitor. Aenean ultricies mauris congue eros commodo auctor. Pellentesque imperdiet suscipit faucibus. Sed eu turpis vel augue rutrum molestie. Mauris erat purus, feugiat vitae neque sit amet, hendrerit tincidunt urna. Suspendisse enim lacus, ornare eget lobortis ac, fermentum eget magna. Proin sit amet enim vitae ligula cursus vulputate a ut nunc. Vivamus eget felis nec sem vehicula scelerisque. Vestibulum sed velit non eros faucibus commodo nec non lectus. Suspendisse dictum enim id est molestie pulvinar.\n\nProin fermentum est eu interdum finibus. Maecenas ac consequat libero. Pellentesque scelerisque tortor sit amet ultrices pretium. Curabitur hendrerit congue sem auctor egestas. Sed vitae arcu nec tellus blandit vehicula ac in lorem. Fusce accumsan diam quis dignissim commodo. Fusce ac velit vitae libero suscipit lobortis. Nulla massa urna, faucibus sit amet rhoncus in, ornare et purus. Vestibulum sit amet lorem eu lorem luctus vulputate in sed quam. Ut et magna nec elit porttitor aliquam. Nunc venenatis, quam id lacinia fermentum, nulla lorem efficitur nisl, et tempor lacus ligula quis justo.",
+      "comments": "Esse eu joguei fora de ordem. Primeiro joguei o Spider Man - Remastered. E já achei que foi um dos melhores jogos, se não o melhor jogo de herói que ja joguei. Então fui direto para o Spider Man 2, porque fazia sentido, já que o Miles toma a picada da aranha no final do primeiro jogo. Só depois de meses de ter zerado o segundo, é que me veio a ideia de jogar o do Miles, e eu achava que era só um spinoff mas não! O Spider Man - Miles Morales se passa ENTRE o primeiro e o segundo Spider Man. Inclusive a história é canônica. \n\nTendo isso em mente, eu achei que a gameplay seria parecida com a do Spider Man 2, porém com algumas mecânicas a menos, ja que este é um jogo que veio antes do 2. E realmente, tem algumas coisas que foram reduzidas se comparado ao 2, exemplo, no do Miles, a gente só consegue acessar a ilha de Manhatan. Diferente dos outros jogos. Também não conseguimos jogar com o Peter (óbvio). No entanto, dentre essas e mais poucas outras limitações, o jogo funciona perfeitamente bem para sua proposta. Sua historia é relativamente curta, e o tempo de platina parece respeitar o tempo do jogador, sem nada muito absurdo de se conseguir. Eu não fui atrás da platina, pois meu foco em games foi sempre me divertir. Porém consegui completar bastante das missões secundarias. E diferente de quando eu joguei o 1 e o 2, nesse eu finalmente aprendi a jogar mais stealth, e consegui evitar basicamente todos os combates, menos os scriptados, porque achei mais divertido jogar como uma sombra. Lembro que tinha mais mecânicas do modo stealth no 2, e talvez eu jogue novamente no futuro para explorar elas melhor. \n\nResumidamente, sinto que esse jogo seguiu o padrão de qualidade dos outros 2, é difícil não se sentir imerso na historia junto com o Miles e familiares. Nota 4,5.",
       "cover": "assets/covers/de898b4b0ec9-mxt9xausefa1.png",
       "createdAt": "2026-12-18T17:40:16.570Z",
-      "updatedAt": "2026-12-18T19:55:31.644Z",
+      "updatedAt": "2026-12-19T00:48:56.492Z",
       "status": "completed",
       "screenshots": [
         "assets/screenshots/de898b4b0ec9-mxter8hi15f5.jpg"
       ],
-      "genres": []
+      "genres": [
+        "Ação",
+        "Aventura",
+        "Mundo aberto"
+      ]
     },
     {
       "id": "77ec894adb26",
