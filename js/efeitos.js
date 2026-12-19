@@ -298,6 +298,8 @@ function makeParticle(w, h) {
   };
 }
 
+const PARTICLES_KEY = 'pj-particles';
+
 export function initParticles() {
   if (document.getElementById('particles')) return;
   const canvas = document.createElement('canvas');
@@ -313,15 +315,34 @@ export function initParticles() {
   let last = 0;
   let clock = 0;
 
+  const count = () => (smallScreen() ? 38 : 80);
+
+  /** Partículas da página anterior (mesma largura de tela, há poucos segundos). */
+  function restore() {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(PARTICLES_KEY) || 'null');
+      if (!saved || saved.w !== window.innerWidth || Date.now() - saved.t > 15000 || saved.list.length !== count()) return null;
+      clock = saved.clock || 0;
+      // JSON não guarda Infinity: partícula "imortal" volta com life = Infinity.
+      return saved.list.map((p) => ({ ...p, life: p.life === null ? Infinity : p.life }));
+    } catch {
+      return null;
+    }
+  }
+
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const widthChanged = window.innerWidth !== width;
     width = window.innerWidth;
     height = window.innerHeight;
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = smallScreen() ? 38 : 80;
-    particles = Array.from({ length: count }, () => makeParticle(width, height));
+    // No celular, a barra de endereço some/aparece ao rolar e muda só a ALTURA:
+    // as partículas continuam onde estão. Só recria se a LARGURA mudar (girar o aparelho).
+    const fresh = () => Array.from({ length: count() }, () => makeParticle(width, height));
+    if (!particles.length) particles = restore() || fresh();
+    else if (widthChanged) particles = fresh();
   }
 
   function draw() {
@@ -393,6 +414,12 @@ export function initParticles() {
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => { resize(); start(); }, 200);
   });
+  // Ao trocar de página, guarda as partículas: a próxima página continua o movimento.
+  window.addEventListener('pagehide', () => {
+    try {
+      sessionStorage.setItem(PARTICLES_KEY, JSON.stringify({ w: width, t: Date.now(), clock, list: particles }));
+    } catch { /* armazenamento cheio ou bloqueado: só recomeça */ }
+  });
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) cancelAnimationFrame(raf);
     else start();
@@ -404,17 +431,16 @@ export function initParticles() {
 /* Transição de abertura do card                                       */
 /* ------------------------------------------------------------------ */
 
-const OPEN_DURATION = 220;
+const OPEN_DURATION = 140;
 
 function cleanupOpening() {
-  document.body.classList.remove('is-leaving');
   document.querySelectorAll('.card-item.is-opening').forEach((el) => el.classList.remove('is-opening'));
 }
 
 /**
  * Transição simples: o card selecionado "acende" (cresce e reforça o
- * neon) enquanto o resto da página esmaece; então o link abre normalmente,
- * com o mesmo endereço. A página do jogo entra com fade (CSS).
+ * neon) por um instante; então o link abre normalmente, com o mesmo
+ * endereço. A troca de página é suave pelas View Transitions (CSS).
  * Sem movimento, Ctrl/Shift/clique do meio → navegação normal.
  */
 export function initCardTransitions(root = document) {
@@ -425,7 +451,6 @@ export function initCardTransitions(root = document) {
     if (!motionEnabled()) return;
     event.preventDefault();
     link.closest('.card-item').classList.add('is-opening');
-    document.body.classList.add('is-leaving');
     setTimeout(() => { window.location.href = link.href; }, OPEN_DURATION);
   });
   // Voltar pelo histórico (bfcache) não pode mostrar a página esmaecida.

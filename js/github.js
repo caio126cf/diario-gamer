@@ -22,6 +22,11 @@ const DATA_PATH = 'data/jogos.json';
 const COVER_PREFIX = 'assets/covers/';
 const SCREENSHOT_PREFIX = 'assets/screenshots/';
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+/** Por quanto tempo a chave conferida vale sem conferir de novo antes de abrir a página. */
+const RECHECK_MS = 6 * 60 * 60 * 1000;
+/** Dados lidos há pouco são reaproveitados ao trocar de página (abre na hora). */
+const SNAPSHOT_KEY = 'dg-github-data';
+const SNAPSHOT_MS = 60 * 1000;
 
 let session = null; // { token, owner, repo, branch }
 
@@ -121,13 +126,20 @@ export async function connect(token, owner, repo) {
   if (!clean) throw new GithubError(400, 'Cole a chave de acesso do GitHub.');
   if (!owner || !repo) throw new GithubError(400, 'Informe o repositório no formato usuario/repositorio.');
   session = await validate(clean, owner, repo);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify({ token: clean, owner, repo }));
+  remember(session);
   return session;
+}
+
+function remember(s) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({
+    token: s.token, owner: s.owner, repo: s.repo, branch: s.branch, checkedAt: Date.now(),
+  }));
 }
 
 export function disconnect() {
   session = null;
   localStorage.removeItem(STORAGE_KEY);
+  sessionStorage.removeItem(SNAPSHOT_KEY);
 }
 
 /** Retoma a sessão salva neste navegador. Devolve null se não houver chave válida. */
@@ -135,13 +147,22 @@ export async function resume() {
   const stored = readStored();
   const target = githubTarget();
   if (!stored || !stored.token || !target) return null;
+  const fresh = stored.branch && stored.checkedAt && Date.now() - stored.checkedAt < RECHECK_MS
+    && stored.owner === target.owner && stored.repo === target.repo;
+  if (fresh) {
+    // Conferida há pouco: abre na hora, sem esperar o GitHub. Se a chave tiver
+    // sido revogada nesse meio-tempo, a primeira gravação avisa (erro 401).
+    session = { token: stored.token, owner: stored.owner, repo: stored.repo, branch: stored.branch };
+    return session;
+  }
   try {
     session = await validate(stored.token, target.owner, target.repo);
+    remember(session);
     return session;
   } catch (err) {
     session = null;
     // Chave vencida ou revogada: some daqui, o dono entra de novo.
-    if (err.status === 401 || err.status === 403) localStorage.removeItem(STORAGE_KEY);
+    if (err.status === 401 || err.status === 403) disconnect();
     return null;
   }
 }
@@ -185,9 +206,24 @@ async function readDataAt(ref) {
   }
 }
 
-/** Dados mais recentes do repositório (só para o dono). */
-export function readData() {
-  return readDataAt(session.branch);
+function saveSnapshot(data) {
+  try {
+    sessionStorage.setItem(SNAPSHOT_KEY, JSON.stringify({ repo: `${session.owner}/${session.repo}`, at: Date.now(), data }));
+  } catch { /* sem espaço: só não reaproveita */ }
+}
+
+/**
+ * Dados do repositório (só para o dono). Ao navegar entre páginas, reaproveita
+ * a leitura do último minuto; gravações sempre partem da versão mais recente.
+ */
+export async function readData() {
+  try {
+    const snap = JSON.parse(sessionStorage.getItem(SNAPSHOT_KEY) || 'null');
+    if (snap && snap.repo === `${session.owner}/${session.repo}` && Date.now() - snap.at < SNAPSHOT_MS) return normalizeData(snap.data);
+  } catch { /* ignora cópia inválida */ }
+  const data = await readDataAt(session.branch);
+  saveSnapshot(data);
+  return data;
 }
 
 /* ---------------- gravação ---------------- */
@@ -287,6 +323,7 @@ async function commitChange(message, mutate) {
     });
     try {
       await gh('PATCH', `${repoPath}/git/refs/heads/${encodeURIComponent(session.branch)}`, { body: { sha: commit.sha, force: false } });
+      saveSnapshot(data);
       return result;
     } catch (err) {
       // Outro aparelho salvou no meio do caminho: refaz sobre a versão nova.

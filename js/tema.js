@@ -13,6 +13,20 @@
 
   var STORAGE_KEY = 'pj-palette';
 
+  // Modo GitHub com o dono conectado: já abre a conexão com o GitHub
+  // enquanto a página carrega (as consultas e as imagens chegam mais rápido).
+  try {
+    if (localStorage.getItem('dg-github')) {
+      ['https://api.github.com', 'https://raw.githubusercontent.com'].forEach(function (href) {
+        var link = document.createElement('link');
+        link.rel = 'preconnect';
+        link.href = href;
+        link.crossOrigin = 'anonymous';
+        document.head.appendChild(link);
+      });
+    }
+  } catch (e) { /* armazenamento bloqueado */ }
+
   /** Cores-base: chave → variável CSS (canais "r g b") e valor padrão. */
   var COLORS = [
     { key: 'graphite', cssVar: '--graphite-rgb', label: 'Fundo', hint: 'Fundo de todas as páginas.', value: '#20252B' },
