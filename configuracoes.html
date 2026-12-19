@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Configurações do Diário Gamer: backup e aparência.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#20252B">
+  <title>Configurações · Diário Gamer</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <script src="js/tema.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/efeitos.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-mode="loading">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" id="site-header"></header>
+  <p class="mode-banner" id="mode-banner" hidden></p>
+  <noscript><p class="mode-banner">O Diário Gamer precisa de JavaScript ativado para funcionar.</p></noscript>
+  <main id="conteudo" class="container container--narrow">
+    <h1 class="section-title">Configurações</h1>
+    <p class="section-lead" id="mode-info"></p>
+
+    <section class="panel" aria-labelledby="backup-titulo" data-edit-only>
+      <h2 class="section-subtitle" id="backup-titulo">Backup</h2>
+      <div class="backup-grid">
+        <div class="backup-card">
+          <h3 class="backup-card__title">Exportar backup</h3>
+          <p>Gera um único arquivo <code>.json</code> com todos os jogos, a lista de desejos e as imagens das capas embutidas.</p>
+          <a class="btn btn--neon" id="backup-export" href="#" download data-edit-only>Exportar backup</a>
+        </div>
+        <div class="backup-card" data-edit-only>
+          <h3 class="backup-card__title">Importar backup</h3>
+          <p>Restaura um backup exportado antes. O conteúdo é validado e você confirma antes de substituir os dados atuais.</p>
+          <label class="field__label" for="backup-file">Arquivo de backup</label>
+          <input class="input" type="file" id="backup-file" accept="application/json,.json">
+          <p class="backup-info" id="backup-info" aria-live="polite"></p>
+          <button type="button" class="btn btn--neon" id="backup-import" disabled>Importar backup</button>
+        </div>
+      </div>
+      <details class="manual">
+        <summary>Backup manual da pasta</summary>
+        <p>Feche o servidor (Ctrl+C) e copie a pasta <code>players-journal</code> inteira para outro lugar (pendrive, nuvem, outro disco).
+        O essencial está em <code>data/jogos.json</code> e <code>assets/covers/</code>; a pasta <code>node_modules</code> pode ficar de fora,
+        porque é recriada com <code>npm install</code>.</p>
+      </details>
+    </section>
+
+    <section class="panel" aria-labelledby="aparencia-titulo">
+      <h2 class="section-subtitle" id="aparencia-titulo">Aparência</h2>
+      <label class="check">
+        <input type="checkbox" id="motion-toggle">
+        <span>Animações e efeitos de movimento (partículas do fundo e transição ao abrir um jogo)</span>
+      </label>
+      <p class="field__hint" id="motion-hint"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="paleta-titulo">
+      <h2 class="section-subtitle" id="paleta-titulo">Paleta de cores</h2>
+      <p class="section-lead">Troque as cores do site. O neon dos cards com capa não muda: ele sempre vem da cor menos predominante da imagem do jogo.
+        A paleta fica salva neste navegador e vale para todas as páginas.</p>
+      <form id="palette-form" class="palette" novalidate>
+        <div class="palette__grid" id="palette-fields"></div>
+        <p class="palette__contrast" id="palette-contrast" aria-live="polite"></p>
+        <div class="palette__actions">
+          <button type="button" class="btn btn--ghost" id="palette-reset">Restaurar paleta padrão</button>
+        </div>
+        <details class="manual palette__json">
+          <summary>Editar como JSON</summary>
+          <label class="field__label" for="palette-json">Paleta em JSON (cores em hexadecimal, ex.: "#20252B")</label>
+          <textarea class="input textarea palette__json-input" id="palette-json" rows="9" spellcheck="false" autocomplete="off"></textarea>
+          <p class="form-error" id="palette-json-error" role="alert" hidden></p>
+          <div class="palette__actions">
+            <button type="button" class="btn btn--neon" id="palette-json-apply">Aplicar JSON</button>
+            <button type="button" class="btn btn--ghost" id="palette-json-copy">Copiar JSON</button>
+          </div>
+        </details>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">Diário Gamer · arquivo pessoal de jogos</div>
+  </footer>
+  <script type="module" src="js/backup.js"></script>
+</body>
+</html>

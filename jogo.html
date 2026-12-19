@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ficha de um jogo do Diário Gamer: nota, status, plataformas, datas, galeria e comentários.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#20252B">
+  <title>Jogo · Diário Gamer</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <script src="js/tema.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/efeitos.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-mode="loading">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" id="site-header"></header>
+  <p class="mode-banner" id="mode-banner" hidden></p>
+  <noscript><p class="mode-banner">O Diário Gamer precisa de JavaScript ativado para funcionar.</p></noscript>
+  <main id="conteudo" class="container container--narrow">
+    <div id="game-root"><p class="muted">Carregando…</p></div>
+  </main>
+
+  <dialog id="lightbox" class="lightbox" aria-label="Galeria">
+    <button type="button" class="lightbox__close" data-lightbox="close" aria-label="Fechar">×</button>
+    <button type="button" class="lightbox__nav lightbox__nav--prev" data-lightbox="prev" aria-label="Imagem anterior">‹</button>
+    <img class="lightbox__img" alt="">
+    <button type="button" class="lightbox__nav lightbox__nav--next" data-lightbox="next" aria-label="Próxima imagem">›</button>
+    <p class="lightbox__counter" aria-live="polite"></p>
+  </dialog>
+
+  <template id="game-form-template">
+    <form id="game-form" class="game-form" novalidate>
+      <div class="game-form__head">
+        <p class="eyebrow">Diário</p>
+        <h1 class="section-title" id="form-title">Novo jogo</h1>
+        <p class="notice" id="transfer-notice" hidden></p>
+      </div>
+
+      <div class="game-form__grid">
+        <div class="game-form__cover field">
+          <span class="field__label" id="cover-label">Capa <span class="req" aria-hidden="true">*</span></span>
+          <label class="cover-drop">
+            <span class="cover-drop__preview" id="cover-preview"></span>
+            <input type="file" id="cover" accept="image/jpeg,image/png,image/webp" aria-labelledby="cover-label" aria-describedby="cover-help">
+          </label>
+          <p class="field__hint" id="cover-help"></p>
+        </div>
+
+        <div class="game-form__fields">
+          <div class="field">
+            <label class="field__label" for="name">Nome do jogo <span class="req" aria-hidden="true">*</span></label>
+            <input class="input" type="text" id="name" maxlength="200" required autocomplete="off">
+          </div>
+
+          <div class="field">
+            <span class="field__label">Nota <span class="muted">(opcional)</span></span>
+            <div id="rating"></div>
+          </div>
+
+          <fieldset class="field">
+            <legend class="field__label">Status <span class="req" aria-hidden="true">*</span></legend>
+            <div class="segmented">
+              <label class="segmented__option"><input type="radio" name="status" value="playing" required><span>Jogando</span></label>
+              <label class="segmented__option"><input type="radio" name="status" value="completed"><span>Zerado</span></label>
+              <label class="segmented__option"><input type="radio" name="status" value="not_completed"><span>Não zerado</span></label>
+              <label class="segmented__option"><input type="radio" name="status" value="paused"><span>Em pausa</span></label>
+              <label class="segmented__option"><input type="radio" name="status" value="abandoned"><span>Abandonado</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field-row">
+            <div class="field">
+              <label class="field__label" for="year">Ano em que joguei <span class="req" aria-hidden="true">*</span></label>
+              <select class="input" id="year" required></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="start-date">Data inicial</label>
+              <input class="input" type="date" id="start-date">
+            </div>
+            <div class="field">
+              <label class="field__label" for="end-date">Data final</label>
+              <input class="input" type="date" id="end-date">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <fieldset class="field">
+        <legend class="field__label">Plataforma <span class="muted">(opcional, mais de uma se quiser)</span></legend>
+        <div id="platforms"></div>
+      </fieldset>
+
+      <fieldset class="field">
+        <legend class="field__label">Gênero <span class="muted">(opcional, mais de um se quiser)</span></legend>
+        <div id="genres"></div>
+      </fieldset>
+
+      <div class="field">
+        <label class="field__label" for="comments">Comentários</label>
+        <textarea class="input textarea" id="comments" rows="12"
+          placeholder="História, personagens, jogabilidade, gráficos, trilha sonora, dificuldade, momentos marcantes, opinião geral…"></textarea>
+      </div>
+
+      <div class="field">
+        <span class="field__label" id="screenshots-label">Fotos e prints da gameplay <span class="muted">(opcional, aparecem só na página do jogo)</span></span>
+        <ul class="shots-edit" id="screenshots-list" hidden></ul>
+        <label class="btn btn--ghost file-btn shots-add">
+          + Adicionar imagens
+          <input type="file" id="screenshots" accept="image/jpeg,image/png,image/webp" multiple aria-labelledby="screenshots-label">
+        </label>
+        <p class="field__hint">JPG, JPEG, PNG ou WEBP, até 40 MB cada, no máximo 40 por jogo. As imagens são comprimidas (WebP de alta qualidade, mesma resolução) e enviadas ao salvar.</p>
+        <p class="form-error" id="screenshots-error" role="alert" hidden></p>
+      </div>
+
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+
+      <div class="game-form__actions">
+        <button type="button" class="btn btn--ghost" id="btn-cancel">Cancelar</button>
+        <button type="submit" class="btn btn--primary" id="btn-save">Salvar</button>
+      </div>
+    </form>
+  </template>
+
+  <footer class="site-footer">
+    <div class="container">Diário Gamer · arquivo pessoal de jogos</div>
+  </footer>
+  <script type="module" src="js/formulario.js"></script>
+</body>
+</html>

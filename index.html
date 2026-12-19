@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Arquivo pessoal de jogos: o que joguei, por ano, e a lista do que quero jogar.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#20252B">
+  <title>Diário Gamer</title>
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <script src="js/tema.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/efeitos.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-mode="loading">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header" id="site-header"></header>
+  <p class="mode-banner" id="mode-banner" hidden></p>
+  <noscript><p class="mode-banner">O Diário Gamer precisa de JavaScript ativado para funcionar.</p></noscript>
+  <main id="conteudo" class="container">
+    <section id="arquivo" class="archive" aria-labelledby="arquivo-titulo">
+      <div class="section-head archive__head">
+        <div class="archive__title-row">
+          <h1 id="arquivo-titulo" class="section-title">Meu arquivo</h1>
+          <label for="ano-filtro" class="visually-hidden">Ano em que joguei</label>
+          <select class="year-select" id="ano-filtro" hidden>
+            <option value="">Todos os anos</option>
+          </select>
+        </div>
+        <div class="section-actions">
+          <div class="search">
+            <label for="busca" class="visually-hidden">Pesquisar jogo pelo nome</label>
+            <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+            <input class="input search__input" type="search" id="busca" placeholder="Pesquisar jogo" autocomplete="off" enterkeyhint="search">
+          </div>
+        </div>
+      </div>
+      <p id="search-status" class="search-status" aria-live="polite"></p>
+      <div id="archive-years" class="archive__years">
+        <p class="muted">Carregando…</p>
+      </div>
+    </section>
+
+    <section id="desejos" class="wishlist" aria-labelledby="desejos-titulo">
+      <div class="section-head">
+        <div>
+          <h2 id="desejos-titulo" class="section-title">Jogos que quero jogar</h2>
+          <p class="section-lead">Começou a jogar? Clique em <strong>Iniciado</strong>: o jogo vai para o arquivo com o status Jogando.</p>
+        </div>
+        <button type="button" class="btn btn--neon" id="wish-add" data-edit-only>+ Adicionar à lista</button>
+      </div>
+      <ul id="wishlist-grid" class="wish-grid"></ul>
+    </section>
+  </main>
+
+  <dialog id="wish-dialog" class="dialog" aria-labelledby="wish-dialog-title">
+    <form id="wish-form" class="dialog__form" novalidate>
+      <h2 id="wish-dialog-title" class="dialog__title">Adicionar à lista de desejos</h2>
+      <div class="field">
+        <label class="field__label" for="wish-name">Nome do jogo <span class="req" aria-hidden="true">*</span></label>
+        <input class="input" type="text" id="wish-name" maxlength="200" required autocomplete="off">
+      </div>
+      <div class="field">
+        <span class="field__label" id="wish-cover-label">Capa <span class="muted">(opcional)</span></span>
+        <div class="wish-cover">
+          <div class="wish-cover__preview" id="wish-cover-preview"></div>
+          <div class="wish-cover__controls">
+            <label class="btn btn--ghost btn--small file-btn">
+              Escolher imagem
+              <input type="file" id="wish-cover" accept="image/jpeg,image/png,image/webp" aria-labelledby="wish-cover-label">
+            </label>
+            <button type="button" class="btn btn--danger-ghost btn--small" id="wish-cover-remove" hidden>Remover capa</button>
+          </div>
+        </div>
+      </div>
+      <fieldset class="field">
+        <legend class="field__label">Plataforma desejada <span class="muted">(opcional)</span></legend>
+        <div id="wish-platforms"></div>
+      </fieldset>
+      <div class="field">
+        <label class="field__label" for="wish-priority">Prioridade</label>
+        <select class="input" id="wish-priority">
+          <option value="">Sem prioridade</option>
+          <option value="high">Alta</option>
+          <option value="medium">Média</option>
+          <option value="low">Baixa</option>
+        </select>
+      </div>
+      <p class="form-error" id="wish-error" role="alert" hidden></p>
+      <div class="dialog__actions">
+        <button type="button" class="btn btn--ghost" id="wish-cancel">Cancelar</button>
+        <button type="submit" class="btn btn--primary" id="wish-save">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container">Diário Gamer · arquivo pessoal de jogos</div>
+  </footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
