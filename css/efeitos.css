@@ -63,7 +63,7 @@
 
 /* ---------- Transição ao abrir um jogo ---------- */
 
-/* o card escolhido acende; o resto da página esmaece */
+/* o card escolhido acende (a página não some: a troca é feita pela transição abaixo) */
 .card-item.is-opening a.card {
   transform: scale(1.03);
   border-color: rgb(var(--glow));
@@ -73,20 +73,39 @@
     0 0 24px rgb(var(--glow) / 0.45);
 }
 
-body.is-leaving main {
-  opacity: 0;
-  transition: opacity 0.2s ease 0.04s;
+/*
+ * Troca de página sem "piscar": o navegador mantém a página atual na tela até
+ * a próxima estar pronta e faz um fade curto entre as duas (View Transitions;
+ * Chrome/Edge e Safari 18.2+). O cabeçalho fica parado durante a troca.
+ */
+@view-transition {
+  navigation: auto;
 }
 
-.game-view,
-.game-form {
-  animation: page-enter 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.18s;
 }
 
-@keyframes page-enter {
+.site-header {
+  view-transition-name: site-header;
+}
+
+/* Sem animações (Configurações ou sistema): troca instantânea. */
+html:not([data-motion="on"])::view-transition-group(*),
+html:not([data-motion="on"])::view-transition-old(*),
+html:not([data-motion="on"])::view-transition-new(*) {
+  animation: none;
+}
+
+/* "Carregando…" só aparece se a espera passar de meio segundo. */
+.loading {
+  animation: loading-appear 0s linear 0.5s both;
+}
+
+@keyframes loading-appear {
   from {
-    opacity: 0;
-    transform: translateY(10px);
+    visibility: hidden;
   }
 }
 
