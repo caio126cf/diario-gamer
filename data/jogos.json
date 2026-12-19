@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-19T00:35:51.901Z",
+  "updatedAt": "2026-12-19T00:36:05.014Z",
   "games": [
     {
       "id": "de898b4b0ec9",
@@ -20,26 +20,6 @@
       "screenshots": [
         "assets/screenshots/de898b4b0ec9-mxter8hi15f5.jpg"
       ],
-      "genres": []
-    },
-    {
-      "id": "82002368f81a",
-      "name": "God of War III",
-      "rating": 5,
-      "status": "completed",
-      "year": 2026,
-      "startDate": null,
-      "endDate": null,
-      "platforms": [
-        "PC"
-      ],
-      "comments": "Muito bom!",
-      "cover": "assets/covers/82002368f81a-mxtbbqssa29a.jpg",
-      "screenshots": [
-        "assets/screenshots/82002368f81a-mxtbca8r0e8c.png"
-      ],
-      "createdAt": "2026-12-18T18:19:30.034Z",
-      "updatedAt": "2026-12-18T21:11:34.058Z",
       "genres": []
     },
     {
