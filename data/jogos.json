@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-22T01:01:32.467Z",
+  "updatedAt": "2026-12-22T01:01:36.975Z",
   "games": [
     {
       "id": "de898b4b0ec9",
@@ -118,9 +118,11 @@
       ],
       "comments": "",
       "cover": "assets/covers/5aab834db6b8-mxtpy5u5f994.jpg",
-      "screenshots": [],
+      "screenshots": [
+        "assets/screenshots/be1a507f9c9a-mxy00f9reb5c.jpg"
+      ],
       "createdAt": "2026-12-22T01:01:32.467Z",
-      "updatedAt": "2026-12-22T01:01:32.467Z"
+      "updatedAt": "2026-12-22T01:01:36.975Z"
     }
   ],
   "wishlist": [
