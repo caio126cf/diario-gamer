@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-20T21:02:39.395Z",
+  "updatedAt": "2026-12-22T01:01:32.467Z",
   "games": [
     {
       "id": "de898b4b0ec9",
@@ -98,6 +98,29 @@
       ],
       "createdAt": "2026-12-19T01:10:28.714Z",
       "updatedAt": "2026-12-20T21:02:39.395Z"
+    },
+    {
+      "id": "be1a507f9c9a",
+      "name": "Resident Evil 4 Remake",
+      "rating": null,
+      "status": "playing",
+      "year": 2026,
+      "startDate": "2026-12-21",
+      "endDate": null,
+      "platforms": [
+        "PC"
+      ],
+      "genres": [
+        "Ação",
+        "Tiro",
+        "Terror",
+        "Sobrevivência"
+      ],
+      "comments": "",
+      "cover": "assets/covers/5aab834db6b8-mxtpy5u5f994.jpg",
+      "screenshots": [],
+      "createdAt": "2026-12-22T01:01:32.467Z",
+      "updatedAt": "2026-12-22T01:01:32.467Z"
     }
   ],
   "wishlist": [
@@ -112,18 +135,6 @@
       "cover": "assets/covers/023b892be569-mxtptiyt1bde.jpg",
       "createdAt": "2026-12-19T01:05:14.309Z",
       "updatedAt": "2026-12-19T01:05:14.309Z"
-    },
-    {
-      "id": "5aab834db6b8",
-      "name": "Resident Evil 4 Remake",
-      "platforms": [
-        "PC"
-      ],
-      "priority": "low",
-      "started": false,
-      "cover": "assets/covers/5aab834db6b8-mxtpy5u5f994.jpg",
-      "createdAt": "2026-12-19T01:08:50.573Z",
-      "updatedAt": "2026-12-19T01:08:50.573Z"
     }
   ]
 }
