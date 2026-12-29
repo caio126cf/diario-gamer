@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-29T13:23:37.624Z",
+  "updatedAt": "2026-12-29T13:23:47.080Z",
   "games": [
     {
       "id": "de898b4b0ec9",
@@ -119,10 +119,21 @@
       "comments": "",
       "cover": "assets/covers/5aab834db6b8-mxtpy5u5f994.jpg",
       "screenshots": [
-        "assets/screenshots/be1a507f9c9a-mxy00f9reb5c.jpg"
+        "assets/screenshots/be1a507f9c9a-mxy00f9reb5c.jpg",
+        "assets/screenshots/be1a507f9c9a-my8qltk7db3e.jpg",
+        "assets/screenshots/be1a507f9c9a-my8qltkfce50.jpg",
+        "assets/screenshots/be1a507f9c9a-my8qltkif48e.jpg",
+        "assets/screenshots/be1a507f9c9a-my8qltkm0c00.jpg",
+        "assets/screenshots/be1a507f9c9a-my8qltkq6497.jpg",
+        "assets/screenshots/be1a507f9c9a-my8qltkr3ae6.jpg",
+        "assets/screenshots/be1a507f9c9a-my8qltktadcd.jpg",
+        "assets/screenshots/be1a507f9c9a-my8qltkv408a.jpg",
+        "assets/screenshots/be1a507f9c9a-my8qltkzf0ef.jpg",
+        "assets/screenshots/be1a507f9c9a-my8qltl2a2bc.jpg",
+        "assets/screenshots/be1a507f9c9a-my8qltl48f16.jpg"
       ],
       "createdAt": "2026-12-22T01:01:32.467Z",
-      "updatedAt": "2026-12-29T13:23:37.624Z"
+      "updatedAt": "2026-12-29T13:23:47.080Z"
     }
   ],
   "wishlist": [
